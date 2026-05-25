@@ -1,0 +1,12 @@
+ecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      user: "{{ env_var('POSTGRES_USER', 'dbt_user') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'dbt_pass') }}"
+      port: 5432
+      dbname: "{{ env_var('POSTGRES_DB', 'ecommerce') }}"
+      schema: dbt
+      threads: 4

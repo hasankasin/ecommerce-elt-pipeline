@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension with lifetime spend and segment
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              values: ['never_ordered', 'one_time', 'repeat', 'loyal']
+      - name: lifetime_spend
+        tests:
+          - not_null
+
+  - name: fct_orders
+    description: One row per order with customer attributes
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+  - name: daily_revenue
+    description: Daily aggregated revenue
+    columns:
+      - name: order_date
+        tests:
+          - unique
+          - not_null
+      - name: total_revenue
+        tests:
+          - not_null
